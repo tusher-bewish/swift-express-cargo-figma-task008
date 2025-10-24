@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>008</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body>
+      
+     <section class=" relative w-full min-h[600px] sm: min h-[700px] md: min-h-screen bg-cover bg-center bg-no-repeat" style="background-image: url(./navbar/body.png);">
+
+    <div class="absolute inset-0 bg-black/30 -z10"></div>
+    <div class="fixed top-0 left-0 w-full z-50 flex justify-evenly items-center gap-[50px] bg-black/50 backdrop-blue-md py-4">
+
+        <img src="./navbar/logo.png" alt="not found" class="w-28 mr-[50px]">
+        <ul class="flex gap-[59px] text-white">
+             <li><a href="http://127.0.0.1:5500/index.html " target="_blank" class="hover:text-green-400">Home</a></li>
+              <li><a href="#" class="hover:text-green-400">Services</a></li>
+               <li><a href="#" class="hover:text-green-400">About us</a></li>
+                <li><a href="#" class="hover:text-green-400">Rates</a></li>
+                 <li><a href="#" class="hover:text-green-400">Cost</a></li>
+                  <li><a href="#" class="hover:text-green-400">Contact Us</a></li>
+        </ul>
+    <div class="flex gap-3 ml-[50px]">
+      <button class="bg-gradient-to-r from-[#6DA015] to-[#46C0A2] text-white px-5 py-2 rounded-[50px] hover:bg-green-600 transition">
+        Sign Up
+      </button>
+      <button class=" bg-gradient-to-r from-[#6DA015] to-[#46C0A2] text-green-400 px-5 py-2 rounded-[50px] hover:bg-none hover:text-white transition">
+        Sign In
+      </button>
+    </div>
+    </div>
+<!-- contant -->
+ <div class="absolute inset-0 flex flex-col items-center justify-center text-center z-10 px-4 pt-28 md:pt-32">
+    <h1 class="text-white text-4xl sm:text-5xl font-bold mb-4">Contact Us</h1>
+    <p class=" text-white text-lg leading-relaxed max-w-2xl">Lorem ipsum dolor sit amet consectetur. Congue lacinia <br> tempor orci tellus sollicitudin morbi. Duis massa sit </p>
+
+ </div>
+<div class="absolute bottom-5 right-5 sm:right-10 md:right-20 z-20">
+  <img src="./navbar/whatsapp.png" alt="not found" class="w-12 h-12 md:w-14 md:h-14">
+</div>
+</section>
+
+  <div class="max-w-2xl mx-auto  bg-white shadow-xl rounded-2xl mt-10 p-8">
+    <h2 class="text-2xl font-semibold  mb-6">Check Your Shipping Price</h2>
+
+    <form id="shippingForm" class="space-y-5">
+      <!-- Select Product -->
+      <div>
+        <label class="block text-gray-600 font-medium mb-2">Select Product</label>
+        <input type="text" id="product" placeholder="Search for products..."
+          class="w-full border border-gray-300 rounded-lg p-3 focus:ring-2 focus:ring-green-400 outline-none">
+      </div>
+
+      <!-- Weight + Unit -->
+      <div class="grid grid-cols-3 gap-4">
+        <div class="col-span-2">
+          <label class="block text-gray-600 font-medium mb-2">Total Weight</label>
+          <input type="number" id="weight" placeholder="Enter weight" class="w-full border border-gray-300 rounded-lg p-3 focus:ring-2 focus:ring-green-400 outline-none">
+        </div>
+        <div>
+          <label class="block text-gray-600 font-medium mb-2">Unit</label>
+          <select id="unit" class="w-full border border-gray-300 rounded-lg p-3 focus:ring-2 focus:ring-green-400 outline-none">
+            <option value="kg">KG</option>
+            <option value="lb">LB</option>
+          </select>
+        </div>
+      </div>
+
+      <!-- Product Value -->
+      <div>
+        <label class="block text-gray-600 font-medium mb-2">Total Product Value in USD (incl. shipping & tax)</label>
+        <input type="number" id="value" placeholder="Enter total product value"
+          class="w-full border border-gray-300 rounded-lg p-3 focus:ring-2 focus:ring-green-400 outline-none">
+      </div>
+
+      <!-- Button -->
+      <button type="button" id="calculateBtn"
+        class="w-full bg-gradient-to-r from-[#6DA015] to-[#46C0A2] text-white font-semibold py-3 rounded-full hover:opacity-90 transition">
+        CALCULATE
+      </button>
+    </form>
+
+    <!-- Result -->
+    <div id="result" class="hidden mt-6 bg-green-50 border border-green-200 p-5 rounded-xl">
+      <h3 class="text-lg font-semibold text-green-700 mb-2">Shipping Cost Details</h3>
+      <p class="text-gray-700"><strong>Product:</strong> <span id="rProduct"></span></p>
+      <p class="text-gray-700"><strong>Weight:</strong> <span id="rWeight"></span></p>
+      <p class="text-gray-700"><strong>Product Value:</strong> $<span id="rValue"></span></p>
+      <p class="text-gray-700"><strong>Estimated Shipping Price:</strong> $<span id="rTotal" class="font-bold"></span></p>
+    </div>
+  </div>
+
+  <!-- JavaScript -->
+  <script>
+    document.getElementById("calculateBtn").addEventListener("click", function () {
+      const product = document.getElementById("product").value.trim();
+      const weight = parseFloat(document.getElementById("weight").value);
+      const unit = document.getElementById("unit").value;
+      const value = parseFloat(document.getElementById("value").value);
+
+      if (!product || isNaN(weight) || isNaN(value)) {
+        alert("Please fill in all fields correctly.");
+        return;
+      }
+
+      // Convert to KG if LB selected
+      let weightKg = unit === "lb" ? weight * 0.453592 : weight;
+
+      // Example formula
+      const shippingRate = 5.5; // $ per kg
+      const tax = value * 0.05; // 5% tax
+      const totalShipping = (weightKg * shippingRate) + tax;
+
+      // Display result
+      document.getElementById("rProduct").innerText = product;
+      document.getElementById("rWeight").innerText = weight + " " + unit;
+      document.getElementById("rValue").innerText = value.toFixed(2);
+      document.getElementById("rTotal").innerText = totalShipping.toFixed(2);
+
+      document.getElementById("result").classList.remove("hidden");
+    });
+  </script>
+
+
+
+  <section>
+    <div class="flex flex-col justify-center items-center py-20" >
+    <h1 class="text-4xl">Your Benefit </h1>
+    <p class="text-center text-sm">Lorem ipsum dolor sit amet consectetur. Congue lacinia<br> tempor orci tellus sollicitudin morbi. Duis </p>
+    </div>
+    <div class="grid grid-cols-4 gap-10 justify-evenly ml-[100px] mr-[100px]">
+        <div class="flex flex-col justify-center items-center shadow-2xl rounded-[20px]">
+        <img src="./cad/gift.png" alt="not found" class="h-[50px] w-[50px]">
+        <div class="text-center " >
+        <h1 class=" text-center text-2xl mt-5">Package Consolidation</h1>
+        <p class="text-sm py-4">Lorem ipsum dolor sit amet consectetur.<br> Ut a donec neque mattis blandit<br> fermentum id. Sagittis eu egestas </p>
+        </div>
+    </div>
+
+     <div class="flex flex-col justify-center items-center shadow-2xl rounded-[20px]">
+        <img src="./cad/security.png" alt="not found" class="h-[50px] w-[50px]">
+        <div class="text-center " >
+        <h1 class=" text-center text-2xl mt-5">Security & Reliability</h1>
+        <p class="text-sm py-4">Lorem ipsum dolor sit amet consectetur.<br> Ut a donec neque mattis blandit<br> fermentum id. Sagittis eu egestas </p>
+        </div>
+    </div>
+
+     <div class="flex flex-col justify-center items-center shadow-2xl rounded-[20px]">
+        <img src="./cad/alem.png" alt="not found" class="h-[50px] w-[50px]">
+        <div class="text-center " >
+        <h1 class=" text-center text-2xl mt-5">Real-time Tracking</h1>
+        <p class="text-sm py-4">Lorem ipsum dolor sit amet consectetur.<br> Ut a donec neque mattis blandit<br> fermentum id. Sagittis eu egestas </p>
+        </div>
+    </div>
+
+     <div class="flex flex-col justify-center items-center shadow-2xl rounded-[20px]">
+        <img src="./cad/headphone.png" alt="not found" class="h-[50px] w-[50px]">
+        <div class="text-center " >
+        <h1 class=" text-center text-2xl mt-5">24/7 Support</h1>
+        <p class="text-sm py-4">Lorem ipsum dolor sit amet consectetur.<br> Ut a donec neque mattis blandit<br> fermentum id. Sagittis eu egestas </p>
+        </div>
+    </div>
+    </div>
+  </section>
+
+   <footer class="bg-blue-900 text-white px-6 py-20 mt-20">
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-10 max-w-[1300px] mx-auto">
+      <div>
+        <img src="./navbar/logo.png" alt="" class="w-[120px] mb-3">
+        <p class="text-sm leading-relaxed">
+Lorem ipsum dolor sit amet consectetur. Neque consequat<br>
+tristique bibendum facilisis odio congue enim. Tempor justo<br>
+proin faucibus praesent ac. Dui nunc sit aliquam eget adipiscing<br>
+feugiat turpis. Ut eleifend blandit suspendisse sollicitudin amet<br>
+dictum mauris.
+        </p>
+      </div>
+
+      <div>
+        <h2 class="text-green-400 text-3xl font-semibold mb-2">Support</h2>
+        <ul class="space-y-5 text-xl">
+          <li>FAQ</li>
+          <li>Return & Exchange</li>
+          <li>Shipping</li>
+          <li>Brand</li>
+          <li>Review</li>
+        </ul>
+      </div>
+
+      <div>
+        <h2 class="text-green-400 text-3xl font-semibold mb-2">Company</h2>
+        <ul class="space-y-5 text-xl ">
+          <li>Service</li>
+          <li>Terms</li>
+          <li>Privacy</li>
+          <li>Blog</li><li>
+            Contact</li>
+        </ul>
+      </div>
+
+      <div>
+        <div>
+          <h1 class="text-3xl text-green-500 font-semibold">Join a Newsletter</h1>
+        </div>
+        <h1 class="py-[15px] font-bold">Your Email</h1>
+        <div class="flex border border-green-500 w-auto h-[70px] rounded-[50px] bg-gray-200">
+      <input type="text" placeholder="Your Email" class="bg-transparent text-center text-black border-0 outline-none ">
+        <button class="border border-green-500 rounded-[50px] h-[30px] text-center items-center mt-[20px] w-[140px] mr-[20px] bg-gradient-to-tr from-green-300 to-green-700">Subscrube</button>
+        </div>
+      <div class="flex gap-[20px] py-[20px] text-green-500">
+        <img src="./footer/facebook.png" alt="not found" class="h-[50px]">
+        <img src="./footer/intagram.png" alt="not found" class="h-[50px]">
+        <img src="./footer/tewiter.png" alt="not found" class="h-[50px]">
+    </div>
+  </div>
+
+  </footer>
+    <p class="text-center bg-blue-900  text-sm text-black-200">© SWIFT EXPRESS CARGO 2025, All Rights Reserved</p>
+
+
+</body>
+</html>
